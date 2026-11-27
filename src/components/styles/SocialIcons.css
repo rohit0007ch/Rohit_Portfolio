@@ -56,14 +56,14 @@
   font-size: 15px;
   line-height: 15px;
   font-weight: 600;
-  color: #5e5e5e;
+  color: rgba(232, 227, 220, 0.35);
   cursor: pointer;
   transition: 0.5s;
   transform-origin: left bottom;
   transform: translateX(100%) rotateZ(-90deg);
 }
 .resume-button:hover {
-  color: #fff;
+  color: #e8e3dc;
 }
 div.resume-button span {
   color: #fff;
