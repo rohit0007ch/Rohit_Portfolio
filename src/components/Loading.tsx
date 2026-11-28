@@ -160,8 +160,8 @@ const Loading = ({ percent }: { percent: number }) => {
                     x2="100%"
                     y2="100%"
                   >
-                    <stop offset="0%" stopColor="#8a6030" />
-                    <stop offset="100%" stopColor="#c8975a" />
+                    <stop offset="0%" stopColor="#8a2f2f" />
+                    <stop offset="100%" stopColor="#c94f4f" />
                   </linearGradient>
                 </defs>
                 <circle
