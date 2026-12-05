@@ -120,7 +120,8 @@ const Navbar = ({ onLiveClick }: NavbarProps) => {
     <>
       <div className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
-          ROHIT
+          <span className="navbar-brand-mark" aria-hidden="true" />
+          <span>ROHIT</span>
         </a>
         <a
           href="mailto:rc11102003@gmail.com"

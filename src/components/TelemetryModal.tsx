@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { smoother } from './Navbar';
 import { fetchLiveTelemetry } from '../lib/analytics/fetchLiveTelemetry';
 import type {
   AnonymizedSession,
@@ -90,8 +91,12 @@ const TelemetryModal = ({ open, onClose }: TelemetryModalProps) => {
       return;
     }
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const previousOverflowY = document.body.style.overflowY;
+    const wasSmootherPaused = smoother ? smoother.paused() : false;
+    document.body.style.overflowY = 'hidden';
+    if (smoother && !wasSmootherPaused) {
+      smoother.paused(true);
+    }
     setOpenedAtMs(Date.now());
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -100,7 +105,10 @@ const TelemetryModal = ({ open, onClose }: TelemetryModalProps) => {
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflowY = previousOverflowY;
+      if (smoother && !wasSmootherPaused) {
+        smoother.paused(false);
+      }
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [open, onClose]);

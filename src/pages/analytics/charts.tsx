@@ -14,7 +14,7 @@ function shortLabel(t: string): string {
 
 export function SparkLine({
   data,
-  color = '#c2a4ff',
+  color = '#38bdf8',
 }: {
   data: TimePoint[];
   color?: string;
@@ -82,7 +82,7 @@ export function SparkLine({
 
 export function BarList({
   items,
-  color = '#c2a4ff',
+  color = '#38bdf8',
 }: {
   items: NamedCount[];
   color?: string;
@@ -106,7 +106,7 @@ export function BarList({
               className="analytics-bar-fill"
               style={{
                 width: `${Math.max(4, (item.count / max) * 100)}%`,
-                background: `linear-gradient(90deg, ${color}, #fb8dff)`,
+                background: `linear-gradient(90deg, ${color}, #3b82f6)`,
               }}
             />
           </div>

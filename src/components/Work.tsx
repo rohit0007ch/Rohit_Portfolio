@@ -28,14 +28,19 @@ const ProjectCard = ({
 
   const content = (
     <>
-      {isFeatured && <span className="project-featured-badge">Featured</span>}
       <div className="project-card-glow" aria-hidden="true" />
-      <div className="project-card-header">
+      <div className="project-card-meta-bar">
         <span className="project-card-num">{project.num}</span>
-        <div className="project-card-titles">
-          <h3>{project.name}</h3>
-          <p className="project-card-category">{project.category}</p>
-        </div>
+        {isFeatured ? (
+          <span className="project-featured-badge">Featured</span>
+        ) : (
+          <span className="project-oss-badge">Open Source</span>
+        )}
+      </div>
+
+      <div className="project-card-titles">
+        <h3>{project.name}</h3>
+        <p className="project-card-category">{project.category}</p>
       </div>
 
       <div
@@ -116,6 +121,7 @@ const Work = () => {
   return (
     <section className="work-section section-container" id="work">
       <div className="work-header">
+        <span className="studio-kicker">05 // Selected Work</span>
         <h2>
           Featured <span>Projects</span>
         </h2>
@@ -133,10 +139,13 @@ const Work = () => {
       <div className="work-divider" aria-hidden="true" />
 
       <div className="work-subsection">
-        <h3 className="work-subsection-title">Open Source Projects</h3>
-        <p className="work-subsection-subtitle">
-          Tap any card to explore the source code on GitHub
-        </p>
+        <div className="work-subsection-header">
+          <span className="studio-kicker">Codebase // GitHub</span>
+          <h3 className="work-subsection-title">Open Source Projects</h3>
+          <p className="work-subsection-subtitle">
+            Tap any card to explore the source code on GitHub
+          </p>
+        </div>
         <div className="projects-grid projects-grid--open-source">
           {openSourceProjects.map((project) => (
             <ProjectCard

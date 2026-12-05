@@ -4,6 +4,7 @@ const About = () => {
   return (
     <div className="about-section" id="about">
       <div className="about-me">
+        <span className="studio-kicker about-kicker">01 // Profile</span>
         <h3 className="title">About Me</h3>
         <p className="para">
           Passionate and growth-driven Mobile Application Developer with hands-on

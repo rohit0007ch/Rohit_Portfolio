@@ -5,8 +5,10 @@
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: 64px 16px 16px;
-  background: transparent;
+  padding: 72px 16px 16px;
+  background: rgba(5, 7, 11, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   animation: telemetry-fade-in 0.18s ease;
   overscroll-behavior: contain;
 }
@@ -21,14 +23,14 @@
 }
 
 .telemetry-modal {
-  --tm-bg: #030c1cfa;
-  --tm-panel: #0a1830cc;
-  --tm-line: rgba(126, 230, 215, 0.28);
-  --tm-text: #f3ede3;
-  --tm-muted: rgba(243, 237, 227, 0.72);
-  --tm-accent: #7ee6d7;
-  --tm-live: #10b981;
-  --tm-live-soft: #34d399;
+  --tm-bg: rgba(11, 14, 21, 0.94);
+  --tm-panel: rgba(17, 21, 32, 0.88);
+  --tm-line: rgba(148, 163, 184, 0.14);
+  --tm-text: #f1f5f9;
+  --tm-muted: #94a3b8;
+  --tm-accent: #38bdf8;
+  --tm-live: #34d399;
+  --tm-live-soft: #6ee7b7;
 
   width: min(440px, 94vw);
   max-height: min(84vh, 760px);
@@ -39,16 +41,16 @@
   flex-direction: column;
   gap: 10px;
   padding: 16px;
-  border-radius: 20px;
-  border: 1.5px solid rgba(126, 230, 215, 0.6);
+  border-radius: 18px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
   background: var(--tm-bg);
   color: var(--tm-text);
   box-shadow:
-    0 20px 60px #000000f2,
-    0 0 35px #7ee6d740;
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    0 0 36px rgba(56, 189, 248, 0.12);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  font-family: Geist, ui-sans-serif, system-ui, sans-serif;
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
   animation: telemetry-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: text;
   -webkit-user-select: text;
@@ -70,14 +72,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  border-bottom: 1px solid rgba(126, 230, 215, 0.2);
-  padding-bottom: 8px;
+  border-bottom: 1px solid var(--tm-line);
+  padding-bottom: 10px;
 }
 
 .telemetry-header-status {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -93,26 +95,27 @@
 
 @keyframes telemetry-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 10px rgba(52, 211, 153, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
   }
 }
 
 .telemetry-header-title {
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
 .telemetry-close {
   appearance: none;
-  border: 0;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--tm-muted);
   width: 28px;
@@ -121,38 +124,40 @@
   font-size: 1.2rem;
   line-height: 1;
   cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .telemetry-close:hover {
   color: var(--tm-accent);
-  background: rgba(126, 230, 215, 0.08);
+  border-color: rgba(56, 189, 248, 0.3);
+  background: rgba(56, 189, 248, 0.08);
 }
 
 .telemetry-benchmark {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 9px;
-  border-radius: 8px;
-  border: 1px dashed rgba(126, 230, 215, 0.35);
-  background: #7ee6d714;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px dashed rgba(56, 189, 248, 0.3);
+  background: rgba(56, 189, 248, 0.06);
   font-size: 0.72rem;
-  color: rgba(243, 237, 227, 0.85);
+  color: var(--tm-text);
 }
 
 .telemetry-benchmark strong {
   color: var(--tm-accent);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .telemetry-watching-banner {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 12px;
+  padding: 9px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(16, 185, 129, 0.4);
-  background: linear-gradient(135deg, #10b98126, #05281e66);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.14), rgba(6, 40, 30, 0.4));
 }
 
 .telemetry-watching-indicator {
@@ -196,31 +201,33 @@
 }
 
 .telemetry-watching-title {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.68rem;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--tm-live-soft);
   text-transform: uppercase;
 }
 
 .telemetry-watching-meta {
-  font-size: 0.64rem;
-  color: rgba(243, 237, 227, 0.8);
+  font-size: 0.65rem;
+  color: var(--tm-muted);
   margin-top: 2px;
 }
 
 .telemetry-watching-meta strong {
-  color: #fff;
+  color: #ffffff;
 }
 
 .telemetry-live-tag {
   flex-shrink: 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.58rem;
-  font-weight: 900;
+  font-weight: 700;
   padding: 3px 7px;
   border-radius: 4px;
   background: var(--tm-live);
-  color: #022013;
+  color: #042016;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -228,14 +235,14 @@
 .telemetry-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  gap: 8px;
 }
 
 .telemetry-metric {
   background: var(--tm-panel);
-  border: 1px solid rgba(126, 230, 215, 0.2);
+  border: 1px solid var(--tm-line);
   border-radius: 10px;
-  padding: 7px;
+  padding: 8px 9px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -243,40 +250,42 @@
 }
 
 .telemetry-metric-label {
-  font-size: 0.55rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: rgba(126, 230, 215, 0.8);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--tm-accent);
   text-transform: uppercase;
 }
 
 .telemetry-metric-value {
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.05rem;
-  font-weight: 900;
-  color: #fff;
+  font-weight: 700;
+  color: #ffffff;
   margin: 2px 0;
 }
 
 .telemetry-metric-value em {
   font-style: normal;
   font-size: 0.7rem;
-  color: #ff8fa0;
+  color: var(--tm-live-soft);
 }
 
 .telemetry-metric.is-live .telemetry-metric-value {
-  color: #ff8fa0;
+  color: var(--tm-live-soft);
 }
 
 .telemetry-metric-sub {
-  font-size: 0.55rem;
-  color: rgba(243, 237, 227, 0.5);
+  font-size: 0.58rem;
+  color: #64748b;
 }
 
 .telemetry-selector,
 .telemetry-inspect {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .telemetry-selector-header,
@@ -289,16 +298,17 @@
 
 .telemetry-selector-header h3,
 .telemetry-inspect-header h3 {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   margin: 0;
   font-size: 0.62rem;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--tm-accent);
 }
 
 .telemetry-inspect-header h3 span {
-  color: #fff;
+  color: #ffffff;
   text-decoration: underline;
   text-decoration-color: var(--tm-accent);
   text-underline-offset: 2px;
@@ -323,8 +333,8 @@
   align-items: center;
   gap: 6px;
   padding: 6px 9px;
-  background: #0a1830bf;
-  border: 1px solid rgba(126, 230, 215, 0.25);
+  background: var(--tm-panel);
+  border: 1px solid var(--tm-line);
   border-radius: 10px;
   color: var(--tm-text);
   cursor: pointer;
@@ -336,19 +346,19 @@
 }
 
 .telemetry-pill:hover {
-  background: #0e2246e6;
-  border-color: #7ee6d799;
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.45);
   transform: translateY(-1px);
 }
 
 .telemetry-pill.is-selected {
-  background: linear-gradient(135deg, #0046a0f2, #082044f2);
+  background: rgba(56, 189, 248, 0.14);
   border-color: var(--tm-accent);
-  box-shadow: 0 0 12px #7ee6d773;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
 }
 
 .telemetry-pill.is-live {
-  border-color: #10b98180;
+  border-color: rgba(52, 211, 153, 0.45);
 }
 
 .telemetry-pill-flag {
@@ -363,7 +373,7 @@
 
 .telemetry-pill-copy strong {
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .telemetry-pill-copy em {
@@ -373,37 +383,38 @@
 }
 
 .telemetry-pill-badge {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.55rem;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.05em;
   padding: 2px 5px;
   border-radius: 4px;
 }
 
 .telemetry-pill-badge.is-live {
-  background: rgba(16, 185, 129, 0.2);
+  background: rgba(52, 211, 153, 0.18);
   color: var(--tm-live-soft);
 }
 
 .telemetry-pill-badge.is-idle {
-  background: rgba(243, 237, 227, 0.08);
+  background: rgba(148, 163, 184, 0.1);
   color: var(--tm-muted);
 }
 
 .telemetry-detail-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px;
+  gap: 6px;
 }
 
 .telemetry-detail {
   display: flex;
   align-items: center;
-  gap: 7px;
-  background: #0a183099;
-  border: 1px solid rgba(126, 230, 215, 0.18);
+  gap: 8px;
+  background: var(--tm-panel);
+  border: 1px solid var(--tm-line);
   border-radius: 9px;
-  padding: 5px 8px;
+  padding: 6px 9px;
   min-width: 0;
 }
 
@@ -418,17 +429,18 @@
 
 .telemetry-detail-label {
   display: block;
-  font-size: 0.55rem;
-  font-weight: 700;
-  color: rgba(126, 230, 215, 0.7);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.54rem;
+  font-weight: 600;
+  color: var(--tm-accent);
   text-transform: uppercase;
 }
 
 .telemetry-detail strong {
   display: block;
   font-size: 0.68rem;
-  font-weight: 700;
-  color: #fff;
+  font-weight: 600;
+  color: #ffffff;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -436,16 +448,17 @@
 
 .telemetry-modal-footer {
   text-align: center;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.58rem;
-  color: rgba(243, 237, 227, 0.45);
-  border-top: 1px solid rgba(126, 230, 215, 0.15);
-  padding-top: 5px;
+  color: #64748b;
+  border-top: 1px solid var(--tm-line);
+  padding-top: 7px;
 }
 
 .telemetry-modal-footer a {
   color: var(--tm-accent);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .telemetry-modal-footer a:hover {
@@ -464,25 +477,25 @@
 }
 
 .telemetry-state.is-error {
-  color: #ffb4c0;
+  color: #fca5a5;
 }
 
 .telemetry-state button {
   appearance: none;
   margin-top: 10px;
-  border: 1px solid rgba(126, 230, 215, 0.35);
-  background: rgba(126, 230, 215, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.1);
   color: var(--tm-accent);
   border-radius: 999px;
-  padding: 7px 12px;
+  padding: 7px 14px;
   cursor: pointer;
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 @media (max-width: 480px) {
   .telemetry-overlay {
-    padding: 58px 12px 12px;
+    padding: 64px 12px 12px;
     justify-content: center;
   }
 

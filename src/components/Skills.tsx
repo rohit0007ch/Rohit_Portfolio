@@ -6,6 +6,7 @@ import { IoLogoFirebase } from "react-icons/io5";
 const Skills = () => {
   const skillGroups = [
     {
+      index: "01",
       title: "iOS Native",
       icon: <FaSwift />,
       desc: "Architecting high-fidelity, high-performance native Apple applications with Swift and robust custom layouts.",
@@ -20,6 +21,7 @@ const Skills = () => {
       ],
     },
     {
+      index: "02",
       title: "Cross-Platform",
       icon: <TbBrandFlutter />,
       desc: "Building gorgeous, highly-performant cross-platform mobile apps for iOS and Android with modular widgets.",
@@ -34,6 +36,7 @@ const Skills = () => {
       ],
     },
     {
+      index: "03",
       title: "Backend & Cloud",
       icon: <IoLogoFirebase />,
       desc: "Integrating state-of-the-art serverless services and cloud databases for mobile application backends.",
@@ -47,6 +50,7 @@ const Skills = () => {
       ],
     },
     {
+      index: "04",
       title: "Tools",
       icon: <FaWrench />,
       desc: "IDEs, design, API testing, version control, and AI-assisted development tools I use day to day.",
@@ -67,16 +71,22 @@ const Skills = () => {
 
   return (
     <div className="skills-section section-container" id="skills">
-      <h2>
-        Skills <span>&</span> Tools
-      </h2>
-      <div className="skills-subtitle">iOS · Flutter · Mobile Development</div>
+      <div className="skills-header">
+        <span className="studio-kicker">03 // Capabilities</span>
+        <h2>
+          Skills <span>&amp;</span> Tools
+        </h2>
+        <div className="skills-subtitle">iOS · Flutter · Mobile Development</div>
+      </div>
       <div className="skills-grid">
         {skillGroups.map((group, index) => (
           <div className="skills-card" key={index}>
             <div className="skills-card-inner">
-              <div className="skills-card-header">
+              <div className="skills-card-top">
                 <div className="skills-card-icon">{group.icon}</div>
+                <span className="skills-card-index">{group.index}</span>
+              </div>
+              <div className="skills-card-header">
                 <h3>{group.title}</h3>
               </div>
               <p>{group.desc}</p>

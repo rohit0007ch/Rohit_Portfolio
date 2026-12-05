@@ -5,7 +5,12 @@ const Landing = ({ children }: PropsWithChildren) => {
   return (
     <>
       <div className="landing-section" id="landingDiv">
+        <div className="landing-aurora" aria-hidden="true" />
         <div className="landing-container">
+          <div className="landing-studio-meta" aria-hidden="true">
+            <span>00 // STUDIO PORTFOLIO</span>
+            <span>iOS · FLUTTER · MOBILE ARCHITECTURE</span>
+          </div>
           <div className="landing-intro">
             <h2>Hello! I&apos;m</h2>
             <h1>
@@ -36,6 +41,10 @@ const Landing = ({ children }: PropsWithChildren) => {
                 </div>
               </div>
             </div>
+          </div>
+          <div className="landing-scroll-cue" aria-hidden="true">
+            <span className="landing-scroll-line" />
+            <span>Scroll to explore</span>
           </div>
         </div>
         {children}

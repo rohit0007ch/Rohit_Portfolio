@@ -321,11 +321,11 @@ function AnalyticsDashboard() {
                 </div>
                 <div className="analytics-chart-card">
                   <h3>Visitors over time</h3>
-                  <SparkLine data={data.live.visitorsOverTime} color="#c2a4ff" />
+                  <SparkLine data={data.live.visitorsOverTime} color="#38bdf8" />
                 </div>
                 <div className="analytics-chart-card">
                   <h3>Page views over time</h3>
-                  <SparkLine data={data.live.pageViewsOverTime} color="#fb8dff" />
+                  <SparkLine data={data.live.pageViewsOverTime} color="#60a5fa" />
                 </div>
               </div>
             </section>
@@ -342,7 +342,7 @@ function AnalyticsDashboard() {
                 </div>
                 <div className="analytics-chart-card">
                   <h3>City</h3>
-                  <BarList items={data.demographics.cities} color="#fb8dff" />
+                  <BarList items={data.demographics.cities} color="#60a5fa" />
                 </div>
                 <div className="analytics-chart-card">
                   <h3>Browser</h3>
@@ -350,7 +350,7 @@ function AnalyticsDashboard() {
                 </div>
                 <div className="analytics-chart-card">
                   <h3>Operating system</h3>
-                  <BarList items={data.demographics.operatingSystems} color="#fb8dff" />
+                  <BarList items={data.demographics.operatingSystems} color="#60a5fa" />
                 </div>
                 <div className="analytics-chart-card">
                   <h3>Device type</h3>
@@ -360,7 +360,7 @@ function AnalyticsDashboard() {
                   <h3>Screen resolution</h3>
                   <BarList
                     items={data.demographics.screenResolutions}
-                    color="#fb8dff"
+                    color="#60a5fa"
                   />
                 </div>
               </div>
@@ -384,11 +384,11 @@ function AnalyticsDashboard() {
                 </div>
                 <div className="analytics-chart-card" style={{ marginBottom: 12 }}>
                   <h3>Download trends</h3>
-                  <SparkLine data={data.resume.overTime} color="#7dffa6" />
+                  <SparkLine data={data.resume.overTime} color="#34d399" />
                 </div>
                 <div className="analytics-chart-card">
                   <h3>By filename</h3>
-                  <BarList items={data.resume.byFilename} color="#7dffa6" />
+                  <BarList items={data.resume.byFilename} color="#34d399" />
                 </div>
               </section>
 

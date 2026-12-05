@@ -5,7 +5,16 @@ const Contact = () => {
   return (
     <div className="contact-section section-container" id="contact">
       <div className="contact-container">
-        <h3>Contact</h3>
+        <div className="contact-header">
+          <div className="contact-header-row">
+            <span className="studio-kicker">06 // Get In Touch</span>
+            <span className="contact-availability">
+              <span className="contact-availability-dot" aria-hidden="true" />
+              Open to iOS &amp; Flutter roles
+            </span>
+          </div>
+          <h3>Contact</h3>
+        </div>
         <div className="contact-flex">
           <div className="contact-box">
             <h4>Email</h4>
@@ -51,7 +60,7 @@ const Contact = () => {
               Instagram <MdArrowOutward />
             </a>
           </div>
-          <div className="contact-box">
+          <div className="contact-box contact-box--meta">
             <h2>
               Designed and Developed <br /> by <span>Rohit</span>
             </h2>
