@@ -132,8 +132,7 @@
 }
 
 .character-model {
-  height: 80%;
-  height: 80vh;
+  height: 68vh;
   position: absolute;
   max-width: 1920px;
   max-height: 1080px;
@@ -141,7 +140,7 @@
   width: 100%;
   left: 50%;
   z-index: 0;
-  bottom: 50px;
+  bottom: 72px;
   pointer-events: inherit;
 }
 
@@ -199,7 +198,7 @@
 .landing-intro {
   position: absolute;
   z-index: 9;
-  top: 13%;
+  top: max(84px, 12%);
   left: 0;
 }
 
@@ -231,7 +230,7 @@
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  bottom: max(56px, env(safe-area-inset-bottom, 0px));
+  bottom: max(76px, calc(env(safe-area-inset-bottom, 0px) + 68px));
   top: auto;
   z-index: 20;
   display: flex;
@@ -239,9 +238,9 @@
   align-items: center;
   text-align: center;
   width: min(100%, 520px);
-  padding: 0 16px 8px;
+  padding: 0 12px 8px;
   box-sizing: border-box;
-  gap: 8px;
+  gap: 6px;
 }
 
 .landing-role-eyebrow {
@@ -483,16 +482,20 @@
 }
 
 @media screen and (max-width: 480px) {
+  .landing-intro {
+    top: 78px;
+  }
+
   .landing-info {
-    bottom: max(72px, env(safe-area-inset-bottom, 0px));
-    padding: 0 12px 12px;
+    bottom: max(72px, calc(env(safe-area-inset-bottom, 0px) + 64px));
+    padding: 0 8px 6px;
   }
 
   .landing-role-row--accent .landing-role-item {
-    font-size: clamp(2rem, 10vw, 2.75rem);
+    font-size: clamp(1.85rem, 9.5vw, 2.5rem);
   }
 
   .landing-role-row--title .landing-role-item {
-    font-size: clamp(1.65rem, 8.5vw, 2.35rem);
+    font-size: clamp(1.5rem, 8vw, 2.15rem);
   }
 }

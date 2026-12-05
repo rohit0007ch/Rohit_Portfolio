@@ -76,7 +76,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 26px 24px;
+  min-width: 0;
+  padding: 24px 20px;
   border-radius: 16px;
   background: linear-gradient(180deg, rgba(17, 21, 32, 0.9) 0%, rgba(11, 14, 21, 0.96) 100%);
   border: 1px solid var(--border-hairline);
@@ -92,9 +93,10 @@
 .contact-flex p {
   margin-top: 0;
   margin-bottom: 22px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
 .contact-flex p:last-child {
@@ -169,11 +171,11 @@ a.contact-social:hover {
     gap: 16px;
   }
   .contact-section {
-    margin-top: 48px;
-    padding-top: 48px;
-    padding-bottom: 64px;
+    margin-top: 40px;
+    padding-top: 40px;
+    padding-bottom: 84px;
   }
   .contact-container {
-    width: calc(100% - 16px);
+    width: 100%;
   }
 }

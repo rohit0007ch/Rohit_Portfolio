@@ -633,6 +633,31 @@
   }
 }
 
+@media only screen and (max-height: 760px) and (max-width: 600px) {
+  .loading-stage {
+    gap: 12px;
+    padding-top: 44px;
+  }
+
+  .loading-cta-block {
+    width: 168px;
+    height: 168px;
+  }
+
+  .loading-wrap {
+    --Lsize: 106px;
+  }
+
+  .loading-button {
+    padding: 13px 22px;
+  }
+
+  .loading-code-body {
+    min-height: 54px;
+    padding: 12px 14px;
+  }
+}
+
 @media only screen and (min-width: 1400px) {
   .loading-wrap {
     --Lsize: 150px;

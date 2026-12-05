@@ -19,6 +19,7 @@ interface NavbarProps {
 
 const Navbar = ({ onLiveClick }: NavbarProps) => {
   const [liveCount, setLiveCount] = useState<number | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const refreshLiveCountRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
@@ -39,6 +40,7 @@ const Navbar = ({ onLiveClick }: NavbarProps) => {
     links.forEach((elem) => {
       let element = elem as HTMLAnchorElement;
       element.addEventListener("click", (e) => {
+        setMenuOpen(false);
         const section = element.getAttribute("data-href");
         if (window.innerWidth > 1024 && section) {
           e.preventDefault();
@@ -46,9 +48,16 @@ const Navbar = ({ onLiveClick }: NavbarProps) => {
         }
       });
     });
-    window.addEventListener("resize", () => {
+    const onResize = () => {
+      if (window.innerWidth >= 768) {
+        setMenuOpen(false);
+      }
       ScrollSmoother.refresh(true);
-    });
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
   useEffect(() => {
@@ -118,7 +127,7 @@ const Navbar = ({ onLiveClick }: NavbarProps) => {
 
   return (
     <>
-      <div className="header">
+      <div className={`header${menuOpen ? " is-menu-open" : ""}`}>
         <a href="/#" className="navbar-title" data-cursor="disable">
           <span className="navbar-brand-mark" aria-hidden="true" />
           <span>ROHIT</span>
@@ -130,55 +139,68 @@ const Navbar = ({ onLiveClick }: NavbarProps) => {
         >
           rc11102003@gmail.com
         </a>
-        <ul>
-          <li>
-            <a data-href="#about" href="#about">
-              <HoverLinks text="ABOUT" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#skills" href="#skills">
-              <HoverLinks text="SKILLS" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#work" href="#work">
-              <HoverLinks text="WORK" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#contact" href="#contact">
-              <HoverLinks text="CONTACT" />
-            </a>
-          </li>
-          <li>
-            <button
-              type="button"
-              className={`navbar-eye-btn${
-                liveCount != null && liveCount > 0 ? " is-live" : ""
-              }`}
-              data-cursor="disable"
-              onClick={() => {
-                refreshLiveCountRef.current?.();
-                onLiveClick?.();
-              }}
-              aria-label={`Open live visitor telemetry${
-                liveCount != null ? `, ${liveCount} watching now` : ""
-              }`}
-              title={
-                liveCount != null
-                  ? `${liveCount} live now`
-                  : "Live visitor telemetry"
-              }
-            >
-              <span className="navbar-eye-live-dot" aria-hidden="true" />
-              <IoEyeOutline className="navbar-eye-icon" aria-hidden="true" />
-              <span className="navbar-eye-count">
-                {liveCount == null ? "—" : liveCount.toLocaleString("en-IN")}
-              </span>
-            </button>
-          </li>
-        </ul>
+        <div className="navbar-actions">
+          <ul id="primary-nav-links" className={menuOpen ? "is-open" : ""}>
+            <li>
+              <a data-href="#about" href="#about">
+                <HoverLinks text="ABOUT" />
+              </a>
+            </li>
+            <li>
+              <a data-href="#skills" href="#skills">
+                <HoverLinks text="SKILLS" />
+              </a>
+            </li>
+            <li>
+              <a data-href="#work" href="#work">
+                <HoverLinks text="WORK" />
+              </a>
+            </li>
+            <li>
+              <a data-href="#contact" href="#contact">
+                <HoverLinks text="CONTACT" />
+              </a>
+            </li>
+          </ul>
+          <button
+            type="button"
+            className={`navbar-eye-btn${
+              liveCount != null && liveCount > 0 ? " is-live" : ""
+            }`}
+            data-cursor="disable"
+            onClick={() => {
+              setMenuOpen(false);
+              refreshLiveCountRef.current?.();
+              onLiveClick?.();
+            }}
+            aria-label={`Open live visitor telemetry${
+              liveCount != null ? `, ${liveCount} watching now` : ""
+            }`}
+            title={
+              liveCount != null
+                ? `${liveCount} live now`
+                : "Live visitor telemetry"
+            }
+          >
+            <span className="navbar-eye-live-dot" aria-hidden="true" />
+            <IoEyeOutline className="navbar-eye-icon" aria-hidden="true" />
+            <span className="navbar-eye-count">
+              {liveCount == null ? "—" : liveCount.toLocaleString("en-IN")}
+            </span>
+          </button>
+          <button
+            type="button"
+            className={`navbar-menu-toggle${menuOpen ? " is-open" : ""}`}
+            aria-expanded={menuOpen}
+            aria-controls="primary-nav-links"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            data-cursor="disable"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
 
       <div className="landing-circle1"></div>

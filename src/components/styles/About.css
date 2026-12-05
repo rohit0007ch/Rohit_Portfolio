@@ -1,20 +1,23 @@
 .about-section {
   display: flex;
   align-items: center;
-  justify-content: left;
+  justify-content: center;
   place-items: center;
   position: relative;
   opacity: 1;
   height: auto;
   width: var(--cWidth);
   margin: auto;
+  padding: 48px 0;
+  box-sizing: border-box;
 }
 
 .about-me {
   position: relative;
-  padding: 28px 26px;
-  width: 560px;
-  max-width: calc(100% - 15px);
+  box-sizing: border-box;
+  padding: 24px 20px;
+  width: 100%;
+  max-width: 680px;
   border-radius: 18px;
   background: rgba(14, 17, 24, 0.72);
   border: 1px solid var(--border-hairline);
@@ -32,38 +35,34 @@
 
 .about-me h3 {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 13px;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   font-weight: 600;
   color: var(--accentColor);
-  margin: 0 0 14px;
+  margin: 0 0 12px;
 }
 
 .about-me p {
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 17px;
   font-weight: 500;
-  line-height: 1.38;
+  line-height: 1.55;
   letter-spacing: -0.01em;
   color: var(--text-primary);
   margin: 0;
 }
 
 @media only screen and (min-width: 600px) {
-  .about-section {
-    justify-content: center;
-  }
-}
-
-@media only screen and (min-width: 768px) {
   .about-me {
-    width: 560px;
-    max-width: calc(100% - 70px);
-    transform: translateY(0%);
+    padding: 28px 26px;
   }
-  .about-section {
-    opacity: 1;
+  .about-me h3 {
+    font-size: 14px;
+  }
+  .about-me p {
+    font-size: 21px;
+    line-height: 1.45;
   }
 }
 
@@ -79,6 +78,7 @@
   .about-me {
     padding: 34px 36px;
     width: 48%;
+    max-width: none;
   }
   .about-me p {
     font-size: 1.65vw;

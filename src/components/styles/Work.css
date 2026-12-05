@@ -156,6 +156,7 @@
   overflow: hidden;
   text-decoration: none;
   color: inherit;
+  min-width: 0;
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.35s ease,
@@ -545,6 +546,16 @@
 }
 
 @media only screen and (max-width: 600px) {
+  .work-section {
+    margin: 40px auto;
+    padding-bottom: 32px;
+  }
+
+  .work-header {
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+  }
+
   .project-card-cta {
     width: 100%;
     box-sizing: border-box;
@@ -553,7 +564,7 @@
 
   .work-github-more {
     width: 100%;
-    max-width: 320px;
+    max-width: 100%;
     box-sizing: border-box;
     justify-content: center;
   }

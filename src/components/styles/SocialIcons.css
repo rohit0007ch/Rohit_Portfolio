@@ -16,12 +16,12 @@
 .social-icons {
   position: absolute;
   left: 0;
-  bottom: 24px;
-  display: none;
-  flex-direction: column;
-  gap: 6px;
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: row;
+  gap: 2px;
   z-index: 999;
-  padding: 10px 6px;
+  padding: 4px 6px;
   border-radius: 999px;
   background: var(--bg-glass);
   border: 1px solid var(--border-hairline);
@@ -41,8 +41,8 @@
 }
 
 .social-icons span {
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   position: relative;
   display: flex;
 }
@@ -55,7 +55,7 @@
   top: var(--siTop, 50%);
   transform: translate(-50%, -50%);
   display: flex;
-  font-size: 20px;
+  font-size: 16px;
   color: var(--text-secondary);
   will-change: left, top;
   transition: transform 0.3s ease-out, color 0.25s ease;
@@ -66,19 +66,19 @@
   z-index: 99;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  bottom: 28px;
+  gap: 7px;
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
   right: 0;
   width: auto;
   text-wrap: nowrap;
   font-family: var(--font-mono);
-  letter-spacing: 0.16em;
-  font-size: 12px;
+  letter-spacing: 0.14em;
+  font-size: 11px;
   line-height: 1;
   font-weight: 600;
   color: var(--text-secondary);
   cursor: pointer;
-  padding: 10px 16px;
+  padding: 11px 14px;
   border-radius: 999px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-glass);
@@ -103,7 +103,7 @@
 div.resume-button span,
 a.resume-button span {
   color: var(--accentColor);
-  font-size: 15px;
+  font-size: 14px;
   display: flex;
   align-items: center;
 }
@@ -120,8 +120,14 @@ a.resume-button span {
 
 @media only screen and (min-width: 900px) {
   .social-icons {
-    display: flex;
+    bottom: 24px;
+    flex-direction: column;
     gap: 8px;
+    padding: 10px 6px;
+  }
+  .social-icons span {
+    width: 44px;
+    height: 44px;
   }
   .social-icons a {
     font-size: 21px;
@@ -130,8 +136,10 @@ a.resume-button span {
 
 @media only screen and (min-width: 768px) {
   .resume-button {
+    bottom: 28px;
     font-size: 12.5px;
     padding: 11px 18px;
+    gap: 8px;
   }
   a.resume-button span {
     font-size: 16px;
